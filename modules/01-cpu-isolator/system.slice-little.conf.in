@@ -1,0 +1,3 @@
+[Slice]
+# Keep all OS background daemons off BIG+PRIME game cores
+AllowedCPUs=@LITTLE_CORES@

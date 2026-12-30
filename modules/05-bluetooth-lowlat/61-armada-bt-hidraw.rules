@@ -1,0 +1,3 @@
+# Grant logged-in user direct /dev/hidraw* access to Bluetooth HID gamepads
+# so Steam Input / HIDAPI can read raw reports with zero evdev smoothing delay.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:*", TAG+="uaccess"

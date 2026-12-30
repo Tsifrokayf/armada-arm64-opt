@@ -1,0 +1,8 @@
+# Universal UFS / NVMe / eMMC non-rotational low-latency block queue tuning
+ACTION=="add|change", KERNEL=="sd[a-z]|nvme[0-9]n[0-9]|mmcblk[0-9]", ATTR{queue/rotational}=="0", \
+  ATTR{queue/scheduler}="none", \
+  ATTR{queue/iostats}="0", \
+  ATTR{queue/add_random}="0", \
+  ATTR{queue/rq_affinity}="2", \
+  ATTR{queue/nr_requests}="256", \
+  ATTR{queue/read_ahead_kb}="256"

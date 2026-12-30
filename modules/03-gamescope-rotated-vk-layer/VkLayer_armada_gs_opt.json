@@ -1,0 +1,21 @@
+{
+  "file_format_version": "1.0.0",
+  "layer": {
+    "name": "VK_LAYER_ARMADA_gs_opt",
+    "type": "GLOBAL",
+    "library_path": "/usr/lib64/libVkLayer_armada_gs_opt.so",
+    "api_version": "1.3.275",
+    "implementation_version": "2",
+    "description": "ARM64 Gamescope rotated-composite 32x4 coalescing + SDR true-sRGB fast path",
+    "functions": {
+      "vkGetInstanceProcAddr": "armada_gs_GetInstanceProcAddr",
+      "vkGetDeviceProcAddr": "armada_gs_GetDeviceProcAddr"
+    },
+    "enable_environment": {
+      "ARMADA_GS_OPT": "1"
+    },
+    "disable_environment": {
+      "ARMADA_GS_OPT_DISABLE": "1"
+    }
+  }
+}

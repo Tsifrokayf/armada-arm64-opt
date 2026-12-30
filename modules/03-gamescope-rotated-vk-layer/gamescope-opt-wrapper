@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+for arg in "$@"; do
+  if [[ "$arg" == "--help" || "$arg" == "-h" ]]; then
+    exec /usr/bin/gamescope "$@"
+  fi
+done
+export ARMADA_GS_OPT=1
+exec /usr/bin/gamescope "$@"

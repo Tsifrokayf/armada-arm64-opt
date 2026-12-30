@@ -1,0 +1,23 @@
+{
+  "global": {
+    "cores": "big",
+    "env": {
+      "STEAM_LAUNCH_WRAPPER_FDM": "0",
+      "STEAM_LAUNCH_WRAPPER_RPO": "0",
+      "VK_LOADER_LAYERS_DISABLE": "VK_LAYER_VALVE_rpo,VK_LAYER_VALVE_fdm_injection"@GAME_TWEAKS_TU_JSON@
+    },
+    "fexProfile": "fast",
+    "gamescopeCores": "little",
+    "gamescopeNice": -15,
+    "gamescopeVulkanRealtime": true,
+    "hdr": "game",
+    "nice": -10,
+    "scheduler": "eevdf",
+    "thunks": {
+      "Vulkan": true,
+      "GL": true,
+      "drm": true
+    },
+    "wineTopology": true
+  }
+}

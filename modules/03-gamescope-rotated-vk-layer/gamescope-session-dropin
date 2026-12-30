@@ -1,0 +1,2 @@
+# Route Gamescope through armada-opt wrapper (32x4 rotated-composite + SDR true-sRGB fast path)
+export GAMESCOPE_BIN=/usr/libexec/armada-opt/gamescope-opt-wrapper

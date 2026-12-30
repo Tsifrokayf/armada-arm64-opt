@@ -1,0 +1,14 @@
+[Unit]
+Description=Universal ARM64 big.LITTLE Game Isolation, HW Boost & BT Low-Latency Daemon
+After=multi-user.target systemd-udev-settle.service bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/armada-opt/armada-arm64-isolator
+Restart=always
+RestartSec=3
+Nice=-5
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

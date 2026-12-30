@@ -56,7 +56,44 @@ sudo ./install.sh --auto --modules cpu,fex,bt,mm,audio
 ./install.sh --preset sm8250-adreno650 --destdir /path/to/rootfs
 ```
 
-### 3. Verify & Uninstall
+### 3. Native Distro Packages (NixOS, Arch, Ubuntu/Debian, Fedora)
+
+In addition to `./install.sh`, native packaging is included for all 4 major Linux distro families:
+
+- **NixOS (`flake.nix` + `packaging/nixos/module.nix`):**
+  ```nix
+  # In your flake.nix:
+  inputs.armada-opt.url = "github:Tsifrokayf/armada-arm64-opt";
+
+  # In your configuration.nix:
+  imports = [ inputs.armada-opt.nixosModules.default ];
+  services.armadaArm64Opt = {
+    enable = true;
+    deviceName = "sm8250-adreno650";
+    littleCores = "0-3";
+    bigCores = "4-7";
+    primeCores = "7";
+    turnip.disableCoherentOverride = true;   # true on Adreno 6xx, false on 740/750
+    turnip.libvaDriver = "msm";
+    gamescopeRotatedVkLayer.enable = true;   # portrait panels lacking UAV UBWC
+  };
+  ```
+- **Arch Linux ARM (`packaging/arch/PKGBUILD`):**
+  ```bash
+  cd packaging/arch
+  PRESET=sm8250-adreno650 makepkg -si
+  ```
+- **Ubuntu / Debian (`packaging/debian/build-deb.sh`):**
+  ```bash
+  ./packaging/debian/build-deb.sh sm8250-adreno650 ./dist
+  sudo apt install ./dist/armada-arm64-opt_1.0.0-sm8250-adreno650_arm64.deb
+  ```
+- **Fedora / RPM (`packaging/rpm/armada-arm64-opt.spec`):**
+  ```bash
+  rpmbuild -bb --define "_preset sm8250-adreno650" packaging/rpm/armada-arm64-opt.spec
+  ```
+
+### 4. Verify & Uninstall
 ```bash
 # After reboot, inspect live telemetry for every module:
 armada-opt-status

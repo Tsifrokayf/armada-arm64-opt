@@ -1,0 +1,18 @@
+post_install() {
+  echo "==> armada-arm64-opt installed."
+  echo "    1. Auto-detect your exact hardware profile:"
+  echo "         sudo /usr/share/armada-arm64-opt/probe-hardware.sh --write /etc/armada-opt/device.env"
+  echo "       (or edit /etc/armada-opt/device.env directly)"
+  echo "    2. Enable the isolator daemon:"
+  echo "         sudo systemctl enable --now armada-arm64-isolator.service"
+  echo "    3. Reboot once for full effect, then run: armada-opt-status"
+}
+
+post_upgrade() {
+  systemctl daemon-reload 2>/dev/null || true
+  systemctl try-restart armada-arm64-isolator.service 2>/dev/null || true
+}
+
+pre_remove() {
+  systemctl disable --now armada-arm64-isolator.service 2>/dev/null || true
+}

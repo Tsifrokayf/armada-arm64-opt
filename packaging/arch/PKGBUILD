@@ -1,0 +1,45 @@
+# Maintainer: Tsifrokayf <https://github.com/Tsifrokayf/armada-arm64-opt>
+# Build on Arch Linux ARM (aarch64):
+#   PRESET=sm8250-adreno650 makepkg -si
+#   PRESET=generic-arm64    makepkg -si
+pkgname=armada-arm64-opt
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Universal ARM64 big.LITTLE gaming hardware optimizations (isolator, Turnip, Gamescope VK layer, FEX, BT low-lat, PipeWire)"
+arch=('aarch64')
+url="https://github.com/Tsifrokayf/armada-arm64-opt"
+license=('MIT')
+depends=('python' 'systemd' 'bluez' 'udev')
+makedepends=('gcc' 'make')
+optdepends=(
+  'gamescope: rotated composite 32x4 Vulkan layer acceleration'
+  'pipewire: Hi-Res DMA-aligned low-latency audio'
+  'wireplumber: Bluetooth LDAC HQ / LC3 / SBC-XQ audio'
+  'zram-generator: automatic ZSTD ZRAM swap'
+)
+backup=('etc/armada-opt/device.env')
+install=armada-arm64-opt.install
+source=("$pkgname-$pkgver::git+https://github.com/Tsifrokayf/armada-arm64-opt.git#branch=main")
+sha256sums=('SKIP')
+
+_preset="${PRESET:-generic-arm64}"
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver/modules/03-gamescope-rotated-vk-layer"
+  make clean all
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  ./install.sh --preset "$_preset" --destdir "$pkgdir"
+  # Arch uses /usr/lib instead of /usr/lib64
+  if [ -d "$pkgdir/usr/lib64" ]; then
+    mkdir -p "$pkgdir/usr/lib"
+    mv "$pkgdir/usr/lib64/"* "$pkgdir/usr/lib/"
+    rmdir "$pkgdir/usr/lib64"
+    if [ -f "$pkgdir/usr/share/vulkan/implicit_layer.d/VkLayer_armada_gs_opt.json" ]; then
+      sed -i 's|/usr/lib64/|/usr/lib/|g' "$pkgdir/usr/share/vulkan/implicit_layer.d/VkLayer_armada_gs_opt.json"
+    fi
+  fi
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

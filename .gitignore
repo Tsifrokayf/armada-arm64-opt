@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .DS_Store
 my-device.env
+dist/
+*.deb
+*.rpm
+*.pkg.tar.*

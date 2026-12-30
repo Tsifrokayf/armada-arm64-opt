@@ -1,5 +1,7 @@
 # `armada-arm64-opt` — Универсальный набор аппаратных оптимизаций для ARM64 Linux / Armada OS
 
+**[English](README_EN.md) | [Русский](README.md)**
+
 Модульный, аппаратно-проверенный комплект системных, графических, ядерных и игровых оптимизаций для портирования **[Armada OS](https://github.com/armada-os/armada)** / SteamOS-подобного Linux (**Gamescope + Steam Big Picture + FEX-Emu + Proton ARM64 + Mesa Turnip/Panfrost + KDE Plasma**) на **любые ARM64-планшеты, портативные консоли и смартфоны** (Snapdragon SM8150 / SM8250 / SM8350 / SM8450 / SM8550 / SM8650, RK3588, Dimensity, Exynos и др.).
 
 Все модули выросли из практического портирования и живых A/B-бенчмарков на **[Xiaomi Pad 5 (`armada-nabu`)](https://github.com/Tsifrokayf/armada-nabu)**, очищены от привязки к одному устройству, параметризованы через `/etc/armada-opt/device.env` и дополнены автодетектором железа **`scripts/probe-hardware.sh`**.
